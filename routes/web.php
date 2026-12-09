@@ -51,6 +51,8 @@
     use Illuminate\Support\Facades\Route;
     use App\Http\Controllers\DeveloperController;
     use App\Http\Controllers\PersonController;
+    use App\Http\Controllers\PayrollController;
+    use App\Http\Controllers\ReportsController;
 
 
     // Frontend routes
@@ -305,7 +307,34 @@
             Route::get('check-attendances', [AttendanceController::class, 'checkAttendances'])->name('check-attendances');
 
 
-            // Route::resource('leaves', LeaveController::class);
+            // Reports
+            Route::get('reports', [ReportsController::class, 'index'])->name('reports.index');
+            Route::get('reports/employees', [ReportsController::class, 'employees'])->name('reports.employees');
+            Route::get('reports/attendance', [ReportsController::class, 'attendance'])->name('reports.attendance');
+            Route::get('reports/leaves', [ReportsController::class, 'leaves'])->name('reports.leaves');
+            Route::get('reports/payroll', [ReportsController::class, 'payroll'])->name('reports.payroll');
+            Route::get('reports/export/{type}', [ReportsController::class, 'export'])->name('reports.export');
+            Route::get('reports/export-pdf/{type}', [ReportsController::class, 'exportPdf'])->name('reports.export.pdf');
+
+            // Payroll
+            Route::get('payroll', [PayrollController::class, 'index'])->name('payroll.index');
+            Route::get('payroll/salary-structures', [PayrollController::class, 'salaryStructures'])->name('payroll.salary-structures');
+            Route::post('payroll/salary-structures', [PayrollController::class, 'storeStructure'])->name('payroll.salary-structures.store');
+            Route::get('payroll/generate', [PayrollController::class, 'generate'])->name('payroll.generate');
+            Route::post('payroll/preview', [PayrollController::class, 'preview'])->name('payroll.preview');
+            Route::post('payroll/generate', [PayrollController::class, 'storeGenerated'])->name('payroll.generate.store');
+            Route::get('payroll/history', [PayrollController::class, 'history'])->name('payroll.history');
+            Route::get('payroll/{payroll}', [PayrollController::class, 'show'])->name('payroll.show');
+            Route::post('payroll/{payroll}/approve', [PayrollController::class, 'approve'])->name('payroll.approve');
+            Route::post('payroll/{payroll}/finalize', [PayrollController::class, 'finalize'])->name('payroll.finalize');
+            Route::get('payroll/{payroll}/payslip', [PayrollController::class, 'payslip'])->name('payroll.payslip');
+            Route::get('payroll/{payroll}/payslip/pdf', [PayrollController::class, 'payslipPdf'])->name('payroll.payslip.pdf');
+            Route::get('payroll-payments', [PayrollController::class, 'payments'])->name('payroll.payments');
+            Route::post('payroll/{payroll}/mark-paid', [PayrollController::class, 'markPaid'])->name('payroll.mark-paid');
+            Route::post('payroll-payments/bulk', [PayrollController::class, 'bulkMarkPaid'])->name('payroll.mark-paid.bulk');
+            Route::get('payroll-settings', [PayrollController::class, 'settings'])->name('payroll.settings');
+            Route::post('payroll-settings', [PayrollController::class, 'settingsStore'])->name('payroll.settings.store');
+
             // Route::resource('payrolls', PayrollController::class);
         });
 

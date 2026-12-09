@@ -37,4 +37,24 @@ class Employee extends Model
     {
         return $this->hasMany(WeeklyOff::class);
     }
+
+    public function salaryStructures()
+    {
+        return $this->hasMany(SalaryStructure::class);
+    }
+
+    public function payrolls()
+    {
+        return $this->hasMany(Payroll::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function leaves()
+    {
+        return $this->hasMany(Leave::class);
+    }
 }
